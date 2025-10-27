@@ -1,0 +1,155 @@
+/* General Body Styles */
+body.notif {
+    background: url("bg.jpg") no-repeat center center fixed;
+    background-size: cover;
+    font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+    margin: 0;
+    padding: 0;
+    color: #fff;
+}
+
+/* Title */
+.title {
+    text-align: center;
+    margin: 40px 0;
+    font-size: 2.2rem;
+    font-weight: bold;
+    color: #001a63;
+    text-shadow: 0 0 8px rgba(0, 225, 255, 0.8);
+}
+
+/* Alerts */
+.alert {
+    position: absolute;       /* Float on top */
+    top: 20px;                /* Distance from top */
+    left: 50%;                /* Center horizontally */
+    transform: translateX(-50%);
+    width: 90%;
+    max-width: 800px;
+    padding: 15px 20px;
+    border-radius: 10px;
+    font-size: 1rem;
+    text-align: center;
+    backdrop-filter: blur(8px);
+    background: rgba(0, 0, 0, 0.6);
+    z-index: 1000;            /* Stay above other content */
+    transition: opacity 1s ease;
+}
+.alert-owner { border-left: 5px solid #00c3ff; }
+.alert-manager { border-left: 5px solid #00ffa6; }
+.alert-cashier { border-left: 5px solid #ffd000; }
+
+
+/* Container */
+.container {
+    max-width: 1200px;
+    margin: auto;
+    padding: 0 15px;
+}
+
+/* Dashboard Cards Layout */
+.row {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 30px;
+}
+
+/* Oval Buttons */
+.card {
+    width: 200px;                /* Fixed width */
+    height: 300px;               /* Fixed height */
+    margin: 50px 0;
+    background: rgba(0, 153, 255, 0.2);
+    border: 2px solid rgba(0, 225, 255, 0.6);
+    border-radius: 50% / 35%;
+    backdrop-filter: blur(6px);
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    cursor: pointer;
+    transition: transform 0.25s ease, box-shadow 0.25s ease, background 0.25s ease;
+    color: #fff;
+    text-decoration: none;
+    flex-shrink: 0;              /* Prevent shrinking */
+}
+.card:hover {
+    background: rgba(0, 225, 255, 0.3);
+    transform: scale(1.08);
+    box-shadow: 0 0 25px rgba(0, 225, 255, 0.9);
+}
+.card h3 {
+    margin: 0;
+    font-size: 1.2rem;
+    color: #fff;
+    text-shadow: 0 0 6px rgba(0, 225, 255, 0.7);
+}
+.card p {
+    font-size: 0.85rem;
+    margin-top: 8px;
+    color: #d0faff;
+}
+
+/* Make card clickable as button */
+.card a {
+    display: inline-block;
+    margin-top: 15px;
+    padding: 10px 16px;
+    background: #00e1ff;
+    color: #000;
+    border-radius: 8px;
+    font-weight: bold;
+    text-decoration: none;
+    transition: background 0.2s ease;
+}
+.card a:hover {
+    background: #00b8d4;
+    color: #fff;
+}
+
+/* Logout Button */
+.logout {
+    text-align: center;
+    margin: 10px 0;
+
+}
+.logout a {
+    display: inline-block;
+    padding: 12px 20px;
+    background: #fffcfdb9;
+    color: #1f1d1d;
+    border-radius: 10px;
+    font-weight: bold;
+    text-decoration: none;
+    transition: background 0.2s ease, transform 0.2s ease;
+}
+.logout a:hover {
+    background: #c7002f;
+    transform: scale(1.05);
+    color: white;
+}
+
+.red-dot {
+    display: inline-block;
+    width: 10px;
+    height: 10px;
+    background: red;
+    border-radius: 50%;
+    margin-left: 6px;
+}
+
+
+/* Responsive */
+@media (max-width: 768px) {
+    .row {
+        flex-direction: column;
+        align-items: center;
+    }
+    .card {
+        max-width: 280px;
+        height: 180px;
+        border-radius: 50% / 40%;
+    }
+}
