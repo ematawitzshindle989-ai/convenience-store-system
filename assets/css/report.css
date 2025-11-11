@@ -1,11 +1,11 @@
-body {
-       margin: 0;
+ body {
+    margin: 0;
     padding: 0;
     font-family: Arial, sans-serif;
-    background: url('bg.jpg') no-repeat center center fixed;
+    background-color: rgb(0, 36, 55);
     background-size: cover;
+    overflow: hidden; /*not scrollable*/
 }
-
 .dashboard-btn {
     margin-top: 20px;   /* spacing under the button */
     text-align: left;      /* change to center or right if you want */
@@ -25,6 +25,10 @@ body {
     transition: 0.2s;
     text-decoration: none;
 }
+
+
+ 
+
 
 
 .report-buttons {
@@ -91,7 +95,8 @@ body {
 
 h2 {
     text-align: center;
-    margin-bottom: 20px;
+    margin-bottom: 30px;
+    color: WHite;
 }
 
 .tabs {
@@ -99,6 +104,7 @@ h2 {
     gap: 10px;
     margin-bottom: 20px;
     justify-content: center;
+    
 }
 
 .tab-btn {
@@ -111,7 +117,7 @@ h2 {
 }
 
 .tab-btn:hover {
-    background: #bbb;
+    background: #00e3f4;
 }
 
 .tab-btn.active {
@@ -123,19 +129,25 @@ h2 {
     display: none;
     background: #001d5ac4;
     padding: 20px;
-    border-radius: 8px;
     box-shadow: 0 2px 5px rgba(0,0,0,0.1);
     color: white;
 }
 
+.tab-content h3{
+  color: black;
+}
 .tab-content.active {
     display: block;
+    background-color: white;
+    color: black;
 }
 
 table {
     width: 100%;
     border-collapse: collapse;
-    margin-top: 10px;
+ 
+   align-items: center;
+    border-style:double;
 }
 
 th, td {
@@ -145,7 +157,7 @@ th, td {
 }
 
 th {
-    background: #007bff;
+    background: #001d3d;
     color: white;
 }
 
@@ -278,20 +290,22 @@ th {
   display: flex;
   gap: 30px;
   justify-content: center;
-  flex-wrap: wrap;
+  
+  margin-left: 100px;
+  margin-right: 100px ;
+  
 }
 
 .report-card {
-  background: rgba(0, 128, 255, 0.2);
+  background: rgb(1, 50, 99);
   border: 1px solid rgba(255, 255, 255, 0.3);
-  border-radius: 50%;
-  width: 230px;
-  height: 320px;
+  width: 200px;
+  height: 150px;
   text-align: center;
   color: white;
   padding: 40px 20px;
-  backdrop-filter: blur(10px);
-  box-shadow: 0 4px 20px rgb(79, 146, 255);
+  place-items: bottom;
+
 }
 
 .report-card h2 {
@@ -300,7 +314,7 @@ th {
 }
 
 .report-card p {
-  font-size: 14px;
+  font-size: 10px;
   margin-bottom: 30px;
   color: #e0e0e0;
 }

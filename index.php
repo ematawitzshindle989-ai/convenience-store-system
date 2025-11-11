@@ -30,7 +30,7 @@ $employee = $_SESSION['employee'];
     </div>
 <?php endif; ?>
 
-<h1 class="title">🛒 Convenience Store Management System</h1>
+<h1 class="title">Convenience Store Management System</h1>
 
 <div class="container">
   <div class="row dashboard-cards">
@@ -52,6 +52,17 @@ $employee = $_SESSION['employee'];
         <a href="public/sales.php" class="btn btn-success">Go to Sales</a>
       </div>
     </div>
+
+  <!-- Audit -->
+   <?php if ($employee['role'] !== 'cashier'): ?>
+    <div class="col">
+      <div class="card">
+        <h3> Audit</h3>
+        <p>View Event</p>
+        <a href="public/audit_log.php" class="btn btn-success">Audit</a>
+      </div>
+    </div>
+<?php endif; ?>
 
     <!-- Reports (Owner & Manager only) -->
     <?php if ($employee['role'] !== 'cashier'): ?>

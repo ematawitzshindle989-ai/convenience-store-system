@@ -12,6 +12,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
 
     if ($employee && password_verify($pin, $employee['pin'])) {
         $_SESSION['employee'] = [
+            'id' => $employee['id'], // ✅ store actual primary key
             'employee_id' => $employee['employee_id'],
             'fullname' => $employee['fullname'],
             'role' => $employee['role']

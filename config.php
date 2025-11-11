@@ -10,6 +10,11 @@ try {
 } catch (Exception $e) {
     die("Database Connection Failed: " . $e->getMessage());
 }
-?>
 
+function addAuditLog($pdo, $employeeId, $action, $description) {
+    $stmt = $pdo->prepare("INSERT INTO audit_log (employee_id, action, description, timestamp) VALUES (?, ?, ?, NOW())");
+    $stmt->execute([$employeeId, $action, $description]);
+}
+
+?>
 

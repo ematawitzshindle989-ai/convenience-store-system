@@ -26,7 +26,7 @@ $sales = $pdo->query("
            SUM(s.quantity) as total_qty, 
            SUM(s.quantity * p.price) as total_sales
     FROM sales s
-    JOIN products p ON s.product_id = p.id
+    JOIN inventory p ON s.product_id = p.id
     GROUP BY p.id
 ")->fetchAll(PDO::FETCH_ASSOC);
 
@@ -34,14 +34,14 @@ $sales = $pdo->query("
    📊 INVENTORY REPORT
 ================================ */
 // Low Stock
-$lowStock = $pdo->query("SELECT * FROM products WHERE stock < 20")->fetchAll(PDO::FETCH_ASSOC);
+$lowStock = $pdo->query("SELECT * FROM inventory WHERE stock < 20")->fetchAll(PDO::FETCH_ASSOC);
 
 // Expired
-$expired = $pdo->query("SELECT * FROM products WHERE expiry_date < '$today'")->fetchAll(PDO::FETCH_ASSOC);
+$expired = $pdo->query("SELECT * FROM inventory WHERE expiry_date < '$today'")->fetchAll(PDO::FETCH_ASSOC);
 
 // Expiring Soon (within 7 days)
 $expiringSoon = $pdo->query("
-    SELECT * FROM products 
+    SELECT * FROM inventory
     WHERE expiry_date BETWEEN '$today' AND DATE_ADD('$today', INTERVAL 7 DAY)
 ")->fetchAll(PDO::FETCH_ASSOC);
 
@@ -49,7 +49,7 @@ $expiringSoon = $pdo->query("
 $highDemand = $pdo->query("
     SELECT p.product_name, SUM(s.quantity) as total_sold 
     FROM sales s
-    JOIN products p ON s.product_id = p.id
+    JOIN inventory p ON s.product_id = p.id
     WHERE s.sale_date >= DATE_SUB(CURDATE(), INTERVAL 30 DAY)
     GROUP BY s.product_id
     HAVING total_sold > 50
@@ -61,21 +61,11 @@ $highDemand = $pdo->query("
 $month = date("Y-m"); // Current year-month (e.g. 2025-09)
 
 
-
-/**EDIT NI BADIDAY 
- * 
- *Add ug cost_price sa database
- *Edit inventory for table 
- * 
- * 
- */
-
-
 $monthlyProfit = $pdo->prepare("
     SELECT 
         SUM((p.price - p.cost) * s.quantity) AS total_profit
     FROM sales s
-    JOIN products p ON s.product_id = p.id
+    JOIN inventory p ON s.product_id = p.id
     WHERE DATE_FORMAT(s.sale_date, '%Y-%m') = :month
 ");
 $monthlyProfit->execute(['month' => $month]);
@@ -94,6 +84,8 @@ $totalProfit = $profitData['total_profit'] ?? 0;
 <body>
     <div class="dashboard-btn">
     <a href="../index.php" class="btn btn-secondary">Dashboard</a>
+    <a href="audit_log.php">Audit Logs</a>
+
 </div>
     <h2>Reports Dashboard</h2>
 
@@ -105,11 +97,10 @@ $totalProfit = $profitData['total_profit'] ?? 0;
 
     <!-- ================= SALES REPORT ================= -->
     <div id="sales" class="tab-content active">
-        <h3>Sales Report</h3>
         <?php if (count($sales) > 0): ?>
 
 <h4>Monthly Profit (<?= date("F Y") ?>)</h4>
-<p style="font-size:18px;font-weight:bold;color:green;">
+<p style="font-size:20px;font-weight:bold;color:DarkBlue;">
     ₱<?= number_format($totalProfit, 2) ?>
 </p>
 
@@ -138,7 +129,6 @@ $totalProfit = $profitData['total_profit'] ?? 0;
     </div>
 <!-- ================= INVENTORY REPORT ================= -->
   <div id="inventory" class="tab-content">
-    <h3>Inventory Report</h3>
 
     <div class="report-container">
       <div class="report-card">

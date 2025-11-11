@@ -5,18 +5,19 @@ if (!isset($_SESSION['employee'])) {
     exit;
 }
 
+
 include __DIR__ . '/../config.php';
 $role = $_SESSION['employee']['role'];
 $search = $_GET['search'] ?? '';
 
 if (!empty($search)) {
-    $stmt = $pdo->prepare("SELECT * FROM products 
+    $stmt = $pdo->prepare("SELECT * FROM inventory 
                            WHERE product_name LIKE ? 
                               OR category LIKE ? 
                               OR id LIKE ?");
     $stmt->execute(["%$search%", "%$search%", "%$search%"]);
 } else {
-    $stmt = $pdo->query("SELECT * FROM products");
+    $stmt = $pdo->query("SELECT * FROM inventory");
 }
 
 // 🔹 function for rendering rows
@@ -77,21 +78,26 @@ function renderProducts($stmt)
 </head>
 
 <body>
-<div class="dashboard-link">
-    <a href="../index.php" class="btn btn-secondary">Dashboard</a>
-</div>
+
 
 <div class="inventory-container">
+   <div class="header-bar">
     <!-- 🔍 Search Form -->
     <form method="GET" action="inventory.php" class="search-form">
         <input type="text" name="search" placeholder="Search by Product Name..." 
                value="<?php echo htmlspecialchars($search); ?>">
         <button type="submit">Search</button>
     </form>
+ 
+     <div class="dashboard-link">
+    <a href="../index.php" class="btn btn-secondary">Dashboard</a>
+</div>
+</div>
 
-    <!-- 📋 Table -->
-    <table class="inventory-table" id="productTable">
-        <thead>
+<!-- 📋 Scrollable Table Container -->
+<div style="max-height: 400px; overflow-y: auto; border: 1px solid #ccc; border-radius: 8px;">
+    <table class="inventory-table table table-striped" id="productTable" style="width: 100%; border-collapse: collapse;">
+        <thead style="position: sticky; top: 0; background-color: #007bff; color: white; z-index: 1;">
             <tr>
                 <th></th>
                 <th>ID</th>
@@ -109,15 +115,17 @@ function renderProducts($stmt)
             <?php renderProducts($stmt); ?>
         </tbody>
     </table>
-
-    <div class="button-group">
+    
+</div>
+    <?php if (in_array($role, ['owner', 'manager'])): ?>
+<div class="button-group">
         <button id="selectBtn" class="btn-info">Select</button>
         <button id="createBtn" class="btn-success">Create</button>
         <button id="updateBtn" class="btn-warning">Update</button>
         <button id="deleteBtn" class="btn-danger">Delete</button>
     </div>
-</div>
-
+ <?php endif; ?>
+ 
 <!-- 🔹 Create Form -->
 <div id="createForm" class="modal" style="display:none;">
     <form method="POST" action="crud.php" class="modal-content">
